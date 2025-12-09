@@ -1,42 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Global design tokens (modern, versatile palette)
+  - semantic tokens for backgrounds, surfaces and text
+  - color scales for primary/secondary and neutrals
+  - gradient utilities used across the app
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Neutrals */
+  --bg: #f7fbff;           /* page background */
+  --surface: #ffffff;      /* cards, panels */
+  --muted: #6b7280;        /* secondary text */
+  --fg: #0b1220;           /* main text */
+
+  /* Primary (Violet) - modern professional) */
+  --primary-50:  #f5f3ff;
+  --primary-100: #ede9fe;
+  --primary-200: #ddd6fe;
+  --primary-400: #7c3aed;
+  --primary-600: #6d28d9;
+  --primary-700: #5b21b6;
+  --primary:     var(--primary-600);
+
+  /* Secondary / Accent (Cyan/Teal) */
+  --accent-50:  #ecfeff;
+  --accent-100: #cffafe;
+  --accent-400: #06b6d4;
+  --accent:      var(--accent-400);
+
+  /* Semantic */
+  --success: #10b981;
+  --danger:  #ef4444;
+  --warning: #f59e0b;
+
+  /* UI tokens */
+  --card-bg: var(--surface);
+  --page-bg: var(--bg);
+  --text-primary: var(--fg);
+  --text-secondary: var(--muted);
+  --glass-02: rgba(11,18,32,0.02);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #071426;          /* dark page */
+    --surface: #071a2b;
+    --muted: #94a3b8;
+    --fg: #e6eef8;
+
+    --primary-50:  #2b0952;
+    --primary-100: #3b0b63;
+    --primary-200: #4c0f7a;
+    --primary-400: #7c3aed;
+    --primary-600: #6d28d9;
+    --primary:     var(--primary-600);
+
+    --accent-50:  #052f38;
+    --accent-100: #044b54;
+    --accent-400: #06b6d4;
+    --accent:      var(--accent-400);
+
+    --card-bg: rgba(255,255,255,0.02);
+    --page-bg: var(--bg);
+    --text-primary: var(--fg);
+    --text-secondary: var(--muted);
   }
 }
 
-html,
-body {
+html, body {
   max-width: 100vw;
   overflow-x: hidden;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+  background: var(--page-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+* { box-sizing: border-box; padding: 0; margin: 0; }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* Component utilities */
+.btn {
+  display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer; border: none;
+}
+.btn-primary { background: linear-gradient(90deg, var(--primary-400), var(--primary)); color: white; }
+.btn-outline { background: transparent; border: 1px solid rgba(11,18,32,0.06); color: var(--text-primary); }
+
+/* Tailwind-compatible utility layer for gradients & text gradients */
+@layer utilities {
+  .gradient-primary { background: linear-gradient(135deg, var(--primary-400) 0%, var(--primary) 100%); }
+  .gradient-accent  { background: linear-gradient(135deg, var(--accent-50) 0%, var(--accent) 100%); }
+  .gradient-soft    { background: linear-gradient(135deg, rgba(124,58,237,0.08) 0%, rgba(6,182,212,0.04) 100%); }
+
+  .text-gradient {
+    background: linear-gradient(90deg, var(--primary-400), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
 }
+
+/* small helper tokens for borders/shadows */
+.card { background: var(--card-bg); border-radius: 12px; border: 1px solid rgba(11,18,32,0.04); box-shadow: 0 6px 20px rgba(11,18,32,0.04); }
+

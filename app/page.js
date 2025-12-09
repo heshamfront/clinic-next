@@ -1,66 +1,201 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { FaHeartbeat, FaUserMd, FaHospital, FaAward, FaStar, FaArrowLeft } from 'react-icons/fa';
 
 export default function Home() {
+  const services = [
+    {
+      icon: <FaHeartbeat className="text-4xl" />,
+      title: 'طب القلب',
+      description: 'أحدث تقنيات تشخيص وعلاج أمراض القلب',
+    },
+    {
+      icon: <FaUserMd className="text-4xl" />,
+      title: 'طب الأطفال',
+      description: 'رعاية صحية متخصصة للأطفال من جميع الأعمار',
+    },
+    {
+      icon: <FaHospital className="text-4xl" />,
+      title: 'الجراحة العامة',
+      description: 'جراحات متقدمة بأحدث المعدات والتقنيات',
+    },
+    {
+      icon: <FaHeartbeat className="text-4xl" />,
+      title: 'طب النساء والتوليد',
+      description: 'رعاية شاملة للنساء في جميع مراحل الحياة',
+    },
+  ];
+
+  const stats = [
+    { number: '500+', label: 'طبيب متخصص' },
+    { number: '50,000+', label: 'مريض راضٍ' },
+    { number: '25+', label: 'سنة خبرة' },
+    { number: '100+', label: 'تخصص طبي' },
+  ];
+
+  const testimonials = [
+    {
+      name: 'أحمد محمد',
+      rating: 5,
+      text: 'خدمة ممتازة وطاقم طبي محترف. شكراً لكم على الرعاية المتميزة.',
+    },
+    {
+      name: 'فاطمة علي',
+      rating: 5,
+      text: 'أفضل مستشفى تعاملت معه. الأطباء متخصصون والخدمة سريعة.',
+    },
+    {
+      name: 'محمد حسن',
+      rating: 5,
+      text: 'رعاية صحية على أعلى مستوى. أنصح الجميع بالتعامل معهم.',
+    },
+  ];
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+    <div>
+      {/* Hero Section */}
+      <section className="bg-gradient-hero text-white py-20">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                رعاية صحية متميزة <br />
+                <span className="text-medical-light">لحياة أفضل</span>
+              </h1>
+              <p className="text-xl mb-8 text-gray-100">
+                نقدم أفضل الخدمات الطبية بأحدث التقنيات وأفضل الأطباء المتخصصين
+                لضمان رعاية صحية شاملة ومتميزة.
+              </p>
+              <div className="flex gap-4">
+                <Link
+                  href="/appointment"
+                  className="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg"
+                >
+                  حجز موعد الآن
+                </Link>
+                <Link
+                  href="/about"
+                  className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary-600 transition-colors"
+                >
+                  اعرف المزيد
+                </Link>
+              </div>
+            </div>
+            <div className="hidden md:block">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-8">
+                <div className="text-center">
+                  <FaHospital className="text-8xl mx-auto mb-4 opacity-80" />
+                  <p className="text-2xl font-semibold">خدمة طبية 24/7</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16 bg-gradient-soft">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-gradient bg-gradient-to-r from-primary-600 to-medical-teal bg-clip-text text-transparent mb-2">
+                  {stat.number}
+                </div>
+                <div className="text-gray-700 font-medium">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+              خدماتنا الطبية
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              نقدم مجموعة واسعة من الخدمات الطبية المتخصصة لتلبية جميع احتياجاتكم الصحية
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border border-gray-100"
+              >
+                <div className="text-primary-600 mb-4">{service.icon}</div>
+                <h3 className="text-xl font-bold text-gray-800 mb-3">{service.title}</h3>
+                <p className="text-gray-600 mb-4">{service.description}</p>
+                <Link
+                  href="/services"
+                  className="text-primary-600 font-semibold hover:text-primary-700 hover:underline flex items-center gap-2"
+                >
+                  اعرف المزيد
+                  <FaArrowLeft className="text-sm" />
+                </Link>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Link
+              href="/services"
+              className="bg-gradient-primary text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-primary-500/50 transition-all inline-block"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+              عرض جميع الخدمات
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+              آراء مرضانا
+            </h2>
+            <p className="text-gray-600 text-lg">
+              نفتخر بثقة مرضانا في خدماتنا
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div
+                key={index}
+                className="bg-white p-6 rounded-lg shadow-md"
+              >
+                <div className="flex gap-1 mb-4 text-yellow-400">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <FaStar key={i} />
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4 italic">"{testimonial.text}"</p>
+                <p className="font-semibold text-gray-800">{testimonial.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-primary text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            احجز موعدك الآن
+          </h2>
+          <p className="text-xl mb-8 text-gray-100 max-w-2xl mx-auto">
+            لا تنتظر، احجز موعدك مع أفضل الأطباء المتخصصين واحصل على رعاية صحية متميزة
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/appointment"
+            className="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-block"
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            احجز موعد الآن
+          </Link>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

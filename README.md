@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# موقع مستشفى الصحة - Medical Hospital Website
 
-## Getting Started
+موقع طبي شامل مبني باستخدام Next.js 16 مع Tailwind CSS.
 
-First, run the development server:
+## المميزات
+
+- ✅ تصميم متجاوب (Responsive) يعمل على جميع الأجهزة
+- ✅ دعم اللغة العربية مع RTL
+- ✅ واجهة مستخدم عصرية وجذابة
+- ✅ صفحات متكاملة لجميع الخدمات الطبية
+
+## الصفحات المتوفرة
+
+- **الصفحة الرئيسية** (`/`) - Hero section، الخدمات، الإحصائيات، الشهادات
+- **عن المستشفى** (`/about`) - معلومات عن المستشفى، الرؤية والرسالة
+- **الخدمات** (`/services`) - قائمة الخدمات الطبية مع صفحات تفصيلية
+- **الأطباء** (`/doctors`) - قائمة الأطباء مع صفحات الملف الشخصي
+- **حجز موعد** (`/appointment`) - نموذج حجز موعد شامل
+- **المدونة** (`/blog`) - مقالات طبية ونصائح صحية
+- **اتصل بنا** (`/contact`) - نموذج تواصل ومعلومات الاتصال
+- **الأسئلة الشائعة** (`/faq`) - إجابات على الأسئلة الشائعة
+
+## التقنيات المستخدمة
+
+- **Next.js 16** - إطار عمل React
+- **Tailwind CSS** - للتصميم
+- **React Icons** - للأيقونات
+
+## البدء
+
+### تثبيت الاعتماديات
+
+```bash
+npm install
+```
+
+### تشغيل المشروع في وضع التطوير
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+افتح [http://localhost:3000](http://localhost:3000) في المتصفح لرؤية النتيجة.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### بناء المشروع للإنتاج
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## البنية
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+├── page.js              # الصفحة الرئيسية
+├── layout.js            # Layout عام
+├── about/               # صفحة عن المستشفى
+├── services/            # صفحات الخدمات
+│   ├── page.js
+│   └── [slug]/         # صفحة تفاصيل خدمة
+├── doctors/             # صفحات الأطباء
+│   ├── page.js
+│   └── [id]/           # صفحة تفاصيل طبيب
+├── appointment/         # صفحة الحجز
+├── blog/               # المدونة
+│   ├── page.js
+│   └── [slug]/         # صفحة مقال
+├── contact/            # صفحة الاتصال
+└── faq/               # الأسئلة الشائعة
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+components/
+├── Header.js          # رأس الصفحة
+└── Footer.js          # تذييل الصفحة
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## التخصيص
 
-## Deploy on Vercel
+يمكنك تخصيص الألوان من ملف `tailwind.config.js`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```javascript
+colors: {
+  medical: {
+    blue: '#0ea5e9',
+    green: '#10b981',
+    light: '#f0f9ff',
+  },
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## النشر
+
+أسهل طريقة لنشر المشروع هي استخدام [Vercel Platform](https://vercel.com/new).
+
+## ملاحظات
+
+- البيانات الحالية هي بيانات تجريبية (Mock Data)
+- في التطبيق الحقيقي، ستحتاج إلى ربط المشروع بقاعدة بيانات و API
+- يمكنك إضافة المزيد من الميزات مثل نظام إدارة المواعيد، الدفع الإلكتروني، إلخ
