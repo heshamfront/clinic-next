@@ -1,8 +1,20 @@
 import Link from 'next/link';
 import { FaCalendar, FaUser, FaArrowRight } from 'react-icons/fa';
 
-export default async function BlogPost({ params }) {
-  const { slug } = await params;
+// Define the static paths for GitHub Pages static export
+export function generateStaticParams() {
+  return [
+    { slug: 'heart-health-tips' },
+    { slug: 'winter-child-health' },
+    { slug: 'women-health-checkups' },
+    { slug: 'eye-health-tips' },
+    { slug: 'healthy-food-children' },
+    { slug: 'stroke-prevention' },
+  ];
+}
+
+export default function BlogPost({ params }) {
+  const { slug } = params;
 
   // في التطبيق الحقيقي، ستحصل على بيانات المقال من API أو قاعدة بيانات
   const post = {
