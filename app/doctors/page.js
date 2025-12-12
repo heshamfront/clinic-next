@@ -1,10 +1,7 @@
+'use client';
+
 import Link from 'next/link';
 import { FaUserMd, FaGraduationCap, FaStar, FaArrowLeft } from 'react-icons/fa';
-
-export const metadata = {
-  title: 'فريقنا الطبي - الأطباء المتخصصين',
-  description: 'تعرف على فريقنا الطبي المتميز من الأطباء المتخصصين في مختلف التخصصات الطبية',
-};
 
 export default function Doctors() {
   const doctors = [
@@ -14,7 +11,7 @@ export default function Doctors() {
       specialty: 'طبيب قلب',
       experience: '15 سنة خبرة',
       education: 'دكتوراه في طب القلب - جامعة القاهرة',
-      image: '/doctor-1.jpg',
+      images: ['/Images/usman-yousaf-pTrhfmj2jDA-unsplash.jpg', '/Images/atikah-akhtar-XJptUS8nbhs-unsplash.jpg'],
       rating: 5,
     },
     {
@@ -23,7 +20,7 @@ export default function Doctors() {
       specialty: 'طبيبة أطفال',
       experience: '12 سنة خبرة',
       education: 'دكتوراه في طب الأطفال - جامعة عين شمس',
-      image: '/doctor-2.jpg',
+      images: ['/Images/hush-naidoo-jade-photography-yo01Z-9HQAw-unsplash.jpg', '/Images/benyamin-bohlouli-B_sK_xgzwVA-unsplash.jpg'],
       rating: 5,
     },
     {
@@ -32,7 +29,7 @@ export default function Doctors() {
       specialty: 'جراح عام',
       experience: '20 سنة خبرة',
       education: 'دكتوراه في الجراحة العامة - جامعة الأزهر',
-      image: '/doctor-3.jpg',
+      images: ['/Images/ashkan-forouzani-DPEPYPBZpB8-unsplash.jpg', '/Images/cdn-pages-xM_1ZYHOc9E-unsplash.jpg'],
       rating: 5,
     },
     {
@@ -41,7 +38,7 @@ export default function Doctors() {
       specialty: 'طبيبة نساء وتوليد',
       experience: '10 سنة خبرة',
       education: 'دكتوراه في طب النساء والتوليد - جامعة القاهرة',
-      image: '/doctor-4.jpg',
+      images: ['/Images/benyamin-bohlouli-e7MJLM5VGjY-unsplash.jpg', '/Images/humberto-chavez-FVh_yqLR9eA-unsplash.jpg'],
       rating: 5,
     },
     {
@@ -50,7 +47,7 @@ export default function Doctors() {
       specialty: 'طبيب عيون',
       experience: '18 سنة خبرة',
       education: 'دكتوراه في طب العيون - جامعة الإسكندرية',
-      image: '/doctor-5.jpg',
+      images: ['/Images/martha-dominguez-de-gouveia-nMyM7fxpokE-unsplash.jpg', '/Images/national-cancer-institute-L8tWZT4CcVQ-unsplash.jpg'],
       rating: 5,
     },
     {
@@ -59,7 +56,7 @@ export default function Doctors() {
       specialty: 'طبيبة أسنان',
       experience: '8 سنة خبرة',
       education: 'دكتوراه في طب الأسنان - جامعة القاهرة',
-      image: '/doctor-6.jpg',
+      images: ['/Images/olga-guryanova-tMFeatBSS4s-unsplash.jpg', '/Images/online-marketing-hIgeoQjS_iE-unsplash.jpg'],
       rating: 5,
     },
   ];
@@ -85,33 +82,47 @@ export default function Doctors() {
             {doctors.map((doctor) => (
               <div
                 key={doctor.id}
-                className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border border-gray-100"
+                className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden group"
               >
-                <div className="text-center mb-4">
-                  <div className="w-32 h-32 bg-medical-light rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <FaUserMd className="text-6xl text-primary-600" />
+                <div className="relative h-64 overflow-hidden">
+                  <img
+                    src={doctor.images[0]}
+                    alt={doctor.name}
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
+                    <span className="text-white font-semibold">عرض الملف الشخصي</span>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">{doctor.name}</h3>
-                  <p className="text-primary-600 font-semibold mb-2">{doctor.specialty}</p>
-                  <div className="flex justify-center gap-1 mb-2">
+                </div>
+                
+                <div className="p-6 text-center">
+                  <h3 className="text-xl font-bold text-gray-800 mb-1">{doctor.name}</h3>
+                  <p className="text-primary-600 font-medium mb-3">{doctor.specialty}</p>
+                  
+                  <div className="flex justify-center gap-1 mb-4">
                     {[...Array(doctor.rating)].map((_, i) => (
-                      <FaStar key={i} className="text-yellow-400" />
+                      <FaStar key={i} className="text-yellow-400 text-sm" />
                     ))}
                   </div>
-                </div>
-                <div className="border-t pt-4 space-y-2">
-                  <div className="flex items-center gap-2 text-gray-600">
-                    <FaGraduationCap className="text-primary-600" />
-                    <span className="text-sm">{doctor.education}</span>
+
+                  <div className="space-y-2 text-sm text-gray-600 mb-6">
+                    <p className="flex items-center justify-center gap-2">
+                      <FaGraduationCap className="text-primary-400" />
+                      {doctor.education}
+                    </p>
+                    <p className="flex items-center justify-center gap-2">
+                      <FaUserMd className="text-primary-400" />
+                      {doctor.experience}
+                    </p>
                   </div>
-                  <p className="text-gray-600 text-sm">{doctor.experience}</p>
+
+                  <Link
+                    href={`/doctors/${doctor.id}`}
+                    className="block w-full py-2 px-4 bg-gray-50 text-primary-600 rounded-lg hover:bg-primary-600 hover:text-white transition-colors font-semibold border border-gray-200 hover:border-primary-600"
+                  >
+                    حجز موعد
+                  </Link>
                 </div>
-                <Link
-                  href={`/doctors/${doctor.id}`}
-                  className="mt-4 block text-center bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors"
-                >
-                  عرض الملف الشخصي
-                </Link>
               </div>
             ))}
           </div>

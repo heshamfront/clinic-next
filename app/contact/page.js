@@ -53,11 +53,25 @@ export default function Contact() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20">
+      <section className="py-20 relative">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            
+            {/* Image Side */}
+            <div className="hidden lg:block relative h-full min-h-[600px] rounded-2xl overflow-hidden shadow-2xl">
+              <img 
+                src="/Images/patty-brito-Y-3Dt0us7e0-unsplash.jpg" 
+                alt="Customer Service" 
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8 text-white">
+                <h3 className="text-2xl font-bold mb-2">نحن هنا لأجلك</h3>
+                <p className="text-gray-200">فريقنا جاهز للإجابة على جميع استفساراتك على مدار الساعة.</p>
+              </div>
+            </div>
+
             {/* Contact Form */}
-            <div>
+            <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
               <h2 className="text-3xl font-bold text-gray-800 mb-6">أرسل لنا رسالة</h2>
               {submitted ? (
                 <div className="bg-green-50 border border-green-200 p-6 rounded-lg text-center">

@@ -1,4 +1,4 @@
-﻿import { FaAward, FaUsers, FaHeartbeat, FaHospital, FaCheckCircle } from 'react-icons/fa';
+import { FaAward, FaUsers, FaHeartbeat, FaHospital, FaCheckCircle } from 'react-icons/fa';
 
 export const metadata = {
   title: 'عن مستشفى الصحة - معلومات عنا',
@@ -68,23 +68,30 @@ export default function About() {
                 الطبية وهم على استعداد دائم لتقديم أفضل رعاية صحية ممكنة.
               </p>
             </div>
-            <div className='bg-medical-light p-8 rounded-lg'>
-              <div className='grid grid-cols-2 gap-6'>
-                <div className='text-center'>
-                  <div className='text-4xl font-bold text-primary-600 mb-2'>25+</div>
-                  <div className='text-gray-700'>سنة خبرة</div>
-                </div>
-                <div className='text-center'>
-                  <div className='text-4xl font-bold text-primary-600 mb-2'>500+</div>
-                  <div className='text-gray-700'>طبيب متخصص</div>
-                </div>
-                <div className='text-center'>
-                  <div className='text-4xl font-bold text-primary-600 mb-2'>50K+</div>
-                  <div className='text-gray-700'>مريض راضٍ</div>
-                </div>
-                <div className='text-center'>
-                  <div className='text-4xl font-bold text-primary-600 mb-2'>100+</div>
-                  <div className='text-gray-700'>تخصص طبي</div>
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl h-[500px]">
+              <img 
+                src="/Images/martha-dominguez-de-gouveia-nMyM7fxpokE-unsplash.jpg" 
+                alt="Hospital Building" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-900/90 via-primary-900/40 to-transparent flex items-end p-8">
+                <div className='grid grid-cols-2 gap-6 w-full text-white'>
+                  <div className='text-center'>
+                    <div className='text-3xl font-bold text-accent-400 mb-1'>25+</div>
+                    <div className='text-sm opacity-90'>سنة خبرة</div>
+                  </div>
+                  <div className='text-center'>
+                    <div className='text-3xl font-bold text-accent-400 mb-1'>500+</div>
+                    <div className='text-sm opacity-90'>طبيب متخصص</div>
+                  </div>
+                  <div className='text-center'>
+                    <div className='text-3xl font-bold text-accent-400 mb-1'>50K+</div>
+                    <div className='text-sm opacity-90'>مريض راضٍ</div>
+                  </div>
+                  <div className='text-center'>
+                    <div className='text-3xl font-bold text-accent-400 mb-1'>100+</div>
+                    <div className='text-sm opacity-90'>تخصص طبي</div>
+                  </div>
                 </div>
               </div>
             </div>

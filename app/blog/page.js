@@ -15,7 +15,7 @@ export default function Blog() {
       author: 'د. أحمد محمد',
       date: '2024-01-15',
       category: 'صحة القلب',
-      image: '/blog-1.jpg',
+      image: '/Images/national-cancer-institute-L8tWZT4CcVQ-unsplash.jpg',
       slug: 'heart-health-tips',
     },
     {
@@ -25,7 +25,7 @@ export default function Blog() {
       author: 'د. فاطمة علي',
       date: '2024-01-10',
       category: 'صحة الأطفال',
-      image: '/blog-2.jpg',
+      image: '/Images/humberto-chavez-FVh_yqLR9eA-unsplash.jpg',
       slug: 'winter-child-health',
     },
     {
@@ -35,7 +35,7 @@ export default function Blog() {
       author: 'د. سارة إبراهيم',
       date: '2024-01-05',
       category: 'صحة المرأة',
-      image: '/blog-3.jpg',
+      image: '/Images/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg',
       slug: 'women-health-checkups',
     },
     {
@@ -45,7 +45,7 @@ export default function Blog() {
       author: 'د. خالد محمود',
       date: '2023-12-28',
       category: 'صحة العيون',
-      image: '/blog-4.jpg',
+      image: '/Images/atikh-bana-_KaMTEmJnxY-unsplash.jpg', // Using a placeholder if specific not found, or reusing existing suitable one
       slug: 'eye-health-tips',
     },
     {
@@ -55,7 +55,7 @@ export default function Blog() {
       author: 'د. فاطمة علي',
       date: '2023-12-20',
       category: 'صحة الأطفال',
-      image: '/blog-5.jpg',
+      image: '/Images/cdc-GDokEYnOfnE-unsplash.jpg', // Placeholder fallback
       slug: 'healthy-food-children',
     },
     {
@@ -65,7 +65,7 @@ export default function Blog() {
       author: 'د. محمد حسن',
       date: '2023-12-15',
       category: 'صحة عامة',
-      image: '/blog-6.jpg',
+      image: '/Images/piron-guillaume-U4FyCp3-KzY-unsplash.jpg', // Placeholder fallback
       slug: 'stroke-prevention',
     },
   ];

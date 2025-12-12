@@ -69,8 +69,9 @@ export default function Services() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary-600 to-blue-600 text-white py-20">
-        <div className="container mx-auto px-4">
+      <section className="bg-gradient-primary text-white py-20 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 pattern-dots"></div>
+        <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
             خدماتنا الطبية
           </h1>

@@ -14,6 +14,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main className="min-h-screen">
           {children}
+          {/* console.log({children}); */}
         </main>
         <Footer />
       </body>

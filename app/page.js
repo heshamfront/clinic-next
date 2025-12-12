@@ -53,22 +53,32 @@ export default function Home() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-hero text-white py-20">
-        <div className="container mx-auto px-4">
+      <section className="relative py-24 text-white overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="/Images/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg" 
+            alt="Medical Team" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-900/90 to-primary-800/70"></div>
+        </div>
+
+        <div className="container relative z-10 mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
                 رعاية صحية متميزة <br />
-                <span className="text-medical-light">لحياة أفضل</span>
+                <span className="text-accent-400">لحياة أفضل</span>
               </h1>
-              <p className="text-xl mb-8 text-gray-100">
+              <p className="text-xl mb-8 text-gray-100/90">
                 نقدم أفضل الخدمات الطبية بأحدث التقنيات وأفضل الأطباء المتخصصين
                 لضمان رعاية صحية شاملة ومتميزة.
               </p>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-4">
                 <Link
                   href="/appointment"
-                  className="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg"
+                  className="bg-accent-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-accent-600 transition-colors shadow-lg"
                 >
                   حجز موعد الآن
                 </Link>
@@ -80,12 +90,14 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+            {/* Image replaced icon placeholder */}
             <div className="hidden md:block">
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-8">
-                <div className="text-center">
-                  <FaHospital className="text-8xl mx-auto mb-4 opacity-80" />
-                  <p className="text-2xl font-semibold">خدمة طبية 24/7</p>
-                </div>
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
+                <img 
+                   src="/Images/online-marketing-hIgeoQjS_iE-unsplash.jpg" 
+                   alt="Modern Hospital Interior" 
+                   className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
+                />
               </div>
             </div>
           </div>

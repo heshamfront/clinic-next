@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { FaCalendar, FaUser, FaArrowRight } from 'react-icons/fa';
 
-export default function BlogPost({ params }) {
-  const { slug } = params;
+export default async function BlogPost({ params }) {
+  const { slug } = await params;
 
   // في التطبيق الحقيقي، ستحصل على بيانات المقال من API أو قاعدة بيانات
   const post = {
@@ -65,7 +65,7 @@ export default function BlogPost({ params }) {
       <article className="py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <div className="bg-white p-8 md:p-12 rounded-lg shadow-md prose prose-lg max-w-none">
+            <div className="bg-white p-8 md:p-12 rounded-lg shadow-md prose prose-lg max-w-none text-gray-800">
               <div dangerouslySetInnerHTML={{ __html: post.content }} />
             </div>
 
