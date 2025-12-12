@@ -1,6 +1,6 @@
 # موقع مستشفى الصحة - Medical Hospital Website
 
-موقع طبي شامل مبني باستخدام Next.js 16 مع Tailwind CSS.
+موقع طبي شامل مبني باستخدام Next.js 14 مع Tailwind CSS.
 
 ## المميزات
 
@@ -22,7 +22,7 @@
 
 ## التقنيات المستخدمة
 
-- **Next.js 16** - إطار عمل React
+- **Next.js 14** - إطار عمل React
 - **Tailwind CSS** - للتصميم
 - **React Icons** - للأيقونات
 
@@ -42,12 +42,19 @@ npm run dev
 
 افتح [http://localhost:3000](http://localhost:3000) في المتصفح لرؤية النتيجة.
 
-### بناء المشروع للإنتاج
+### بناء المشروع للإنتاج (Vercel)
 
 ```bash
 npm run build
 npm start
 ```
+
+### تصدير ثابت لـ GitHub Pages (اختياري)
+
+```bash
+npm run export:gh
+```
+سيتم إنشاء ملفات التصدير في مجلد `out/` ويمكن نسخها إلى `docs/` للنشر عبر GitHub Pages.
 
 ## البنية
 
